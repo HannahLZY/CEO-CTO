@@ -1,0 +1,48 @@
+/* My clinic view. */
+#clinic-view{margin-top:16px;color:#1f2937}
+.clinic-hero{background:linear-gradient(135deg,#7f1d1d 0%,#b91c1c 45%,#ea580c 80%,#f59e0b 100%);color:#fff;border-radius:22px;padding:30px 34px;margin:0 0 18px;box-shadow:0 8px 24px rgba(127,29,29,.25)}
+.clinic-hero h2{color:#fff;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:.35rem 0 .5rem;padding:0}
+.clinic-hero p{font-size:1.08rem;opacity:.95;margin:0}
+.clinic-date{opacity:.85;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.clinic-chain{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap;font-weight:600}
+.clinic-step{background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px}
+.clinic-step.stop{background:#fff;color:#7f1d1d}
+.clinic-step.faded{opacity:.6;text-decoration:line-through}
+.clinic-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}
+.clinic-tile,.clinic-todo{border-radius:18px;padding:18px 20px;display:grid;gap:6px;align-content:start}
+.clinic-tile{background:#fff;border:1px solid #f1e7e7;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.clinic-tile strong{font-size:2.1rem;font-weight:800;color:#b91c1c;line-height:1.05}
+.clinic-tile span{color:#374151;font-size:.95rem}
+.clinic-todo{color:#fff}
+.clinic-todo strong{font-size:2.4rem;font-weight:800;line-height:1}
+.clinic-todo span{font-size:1rem;opacity:.95}
+#clinic-view .panel{border-color:#f1e7e7;border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+#clinic-view .method-note{color:#6b7280}
+.clinic-split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;margin:14px 0}
+.clinic-split h3,.clinic-lists h3{font-size:1.1rem;margin:0 0 10px;color:#1f2937}
+.clinic-lists h3{margin-top:16px}
+.clinic-chart svg,.clinic-map svg{display:block;width:100%;height:auto}
+.clinic-chart svg text{font:12px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#6b7280}
+.clinic-map svg{aspect-ratio:600/440;border-radius:12px}
+.clinic-map-label{fill:#1f2937;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.clinic-win{background:#ecfdf5;border-left:6px solid #10b981;border-radius:12px;padding:10px 16px;margin:8px 0;color:#065f46;font-weight:600}
+.clinic-section{font-size:1.75rem;letter-spacing:-.02em;margin:30px 0 6px;color:#1f2937}
+.clinic-banner{border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.clinic-banner.alert{background:#fde8e8;color:#7f1d1d}
+.clinic-banner.ok{background:#e7f6ec;color:#166534}
+.clinic-near{border:1px solid #eee;border-left-width:6px;border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff;color:#111827}
+.clinic-status{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.clinic-status i{width:9px;height:9px;border-radius:50%}
+.clinic-meta{color:#6b7280;font-size:.88rem}
+.clinic-order{background:#eff6ff;border:1px solid #bfdbfe;border-radius:18px;padding:20px 22px;color:#1e3a8a;display:grid;gap:8px}
+.clinic-order strong{font-size:1.6rem;font-weight:800}
+.clinic-plan-table input[type="text"]{width:100%;min-width:260px;min-height:36px;padding:5px 8px;border:1px solid #e5d5d5;border-radius:6px}
+.clinic-plan-table input[type="date"]{min-height:36px;padding:4px 6px;border:1px solid #e5d5d5;border-radius:6px}
+.clinic-plan-table input[type="checkbox"]{width:20px;height:20px;accent-color:#b91c1c}
+.clinic-why{white-space:normal;min-width:240px;color:#6b7280}
+.clinic-cat{display:inline-block;color:#fff;border-radius:999px;padding:2px 9px;font-size:.74rem;font-weight:650}
+.clinic-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.clinic-actions button{min-height:42px;padding:8px 14px;border:1px solid #e5d5d5;border-radius:8px;background:#fff;color:#1f2937;font-weight:600}
+.clinic-actions button.primary{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.clinic-actions button:hover{border-color:#b91c1c}
+@media(max-width:850px){.clinic-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.clinic-split{grid-template-columns:1fr}}

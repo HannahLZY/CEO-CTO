@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strep Alert</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="silver.css">
+<link rel="stylesheet" href="clinic.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body><main class="shell" id="top">
+<header class="topbar"><a class="wordmark" href="#top"><svg class="wordmark-logo" viewBox="0 0 64 64" aria-hidden="true"><path fill="#d0021b" d="M32 57S6 41.5 6 22.5C6 13.4 12.9 7 21 7c4.9 0 8.6 2.4 11 6 2.4-3.6 6.1-6 11-6 8.1 0 15 6.4 15 15.5C58 41.5 32 57 32 57z"/><polyline points="11,30 22,30 26,22 31,39 36,25 39,30 53,30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="wordmark-name">Strep <em>Alert</em></span><span class="wordmark-tag">Act fast on Strep A. <b>Protect young hearts.</b></span></span></a><span class="topbar-meta">Synthetic data · 2023–2025</span></header>
+<h1 class="sr-only">Strep Alert</h1>
+<nav class="view-tabs" role="tablist" aria-label="Dashboard view"><button type="button" role="tab" id="overview-tab" aria-selected="true" aria-controls="overview-view" data-view="overview">Community overview</button><button type="button" role="tab" id="silver-tab" aria-selected="false" aria-controls="silver-view" data-view="silver">PoCT impact &amp; checks</button><button type="button" role="tab" id="clinic-tab" aria-selected="false" aria-controls="clinic-view" data-view="clinic">My clinic</button></nav>
+<section class="controls" aria-label="Filters"><div class="control-grid">
+<label class="control place-filter"><span>Community or region</span><select id="place-select"></select></label>
+<label class="control clinic-filter" hidden><span>Your clinic</span><select id="clinic-select"></select></label>
+<label class="control overview-filter"><span>From</span><input id="from-date" type="date" min="2023-01-01" max="2025-12-15" value="2025-01-01"></label>
+<label class="control overview-filter"><span>To</span><input id="to-date" type="date" min="2023-01-01" max="2025-12-15" value="2025-12-15"></label>
+<label class="control silver-filter" hidden><span>Before / after window</span><select id="silver-window"><option value="90">90 days each</option><option value="180">180 days each</option></select></label>
+<label class="control silver-filter" hidden><span>Review as of</span><input id="silver-asof" type="date" min="2023-01-01" max="2025-12-15" value="2025-12-15"></label>
+</div><div class="control-bottom"><p id="filter-summary" aria-live="polite">Loading…</p><button id="reset-button" type="button">Reset</button></div></section>
+<div id="dashboard" hidden>
+<div id="overview-view" role="tabpanel" aria-labelledby="overview-tab">
+<section class="map-panel" aria-labelledby="map-title">
+<div class="map-heading"><h2 id="map-title" aria-live="polite">Loading…</h2><div class="map-encoding-key"><span><i class="size-encoding" aria-hidden="true"></i> Size: tests</span><div class="mini-chart-controls" role="group" aria-label="Map colour"><button type="button" data-map-colour="positivity" aria-pressed="true">Colour: positive share</button><button type="button" data-map-colour="bpg" aria-pressed="false">Colour: BPG ≥80%</button></div></div></div>
+<div class="map-layout"><div class="map-canvas-wrap"><div class="map-toolbar" aria-label="Map controls"><button type="button" id="map-overview">Australia</button><button type="button" id="map-focus">Focus region</button><button type="button" id="map-zoom-in" aria-label="Zoom in on map">+</button><button type="button" id="map-zoom-out" aria-label="Zoom out on map">−</button></div><div id="community-map" class="community-map" aria-label="Interactive map of synthetic Australian communities"></div><div class="map-legend" id="map-legend"></div><div class="map-attribution">Natural Earth · Synthetic locations</div></div><aside class="map-detail" id="map-detail" aria-live="polite"></aside></div>
+<div class="map-footnote"><span><i class="selected-dot"></i> Selected</span><span><i class="empty-dot"></i> No data</span><span id="map-period"></span></div>
+</section>
+<section class="panel trend-panel" id="community-trends"><div class="panel-heading"><div><h2 id="place-title">Testing trend</h2><p id="period-title" class="trend-period"></p></div><div class="trend-controls"><label class="interval-control">Trend interval<select id="trend-interval"><option value="auto">Auto</option><option value="daily">Daily</option><option value="monthly">Monthly</option></select></label><div class="legend"><span><i class="bar-key"></i> Tests (left)</span><span><i class="line-key"></i> Positive share (right)</span></div></div></div><div class="chart" id="trend-chart" role="img" aria-label="Test count and positive test share over time"></div><details><summary id="data-table-label">Monthly data</summary><div class="table-wrap"><table><thead><tr><th scope="col" id="period-column">Month</th><th scope="col">Tests</th><th scope="col">Positive / readable</th><th scope="col">Positive share</th><th scope="col">Treatment median</th><th scope="col">Timed positives</th></tr></thead><tbody id="monthly-table"></tbody></table></div></details></section>
+<section class="two-column"><article class="panel" id="treatment-trend"><h2>Median treatment time</h2><div id="treatment-chart" class="chart small-chart" role="img" aria-label="Median days from visit to treatment for positive first results with recorded timing"></div></article>
+<article class="panel activity"><h2>Regional activities</h2><div id="activities"></div></article></section>
+<section class="panel prophylaxis-panel" aria-labelledby="prophylaxis-title">
+<div class="prophylaxis-heading"><div><h2 id="prophylaxis-title">Secondary prophylaxis (BPG injections)</h2><p id="prophylaxis-scope"></p></div><span class="association-tag">Register data</span></div>
+<div id="prophylaxis-stats" class="prophylaxis-stats"></div>
+<div id="prophylaxis-chart" class="prophylaxis-chart" role="img" aria-label="Share of register patients in each BPG delivery band by year"></div>
+<div class="prophylaxis-legend" id="prophylaxis-legend"></div>
+<details><summary>Yearly figures, all recorded years</summary><div class="table-wrap"><table><thead><tr><th scope="col">Scheduled year</th><th scope="col">Recorded doses</th><th scope="col">On time</th><th scope="col">Given late</th><th scope="col">Missed</th><th scope="col">On-time rate</th><th scope="col">Patients ≥80%</th></tr></thead><tbody id="prophylaxis-table"></tbody></table></div></details>
+<p class="method-note">Register patients by home community, counted per calendar year with injections scheduled; years overlapping the selected dates are used and others are faded. Bands follow AIHW BPG delivery bands; 80% is the national target. “Given” means within 7 days of the due date; “Given Late” counts as given but not on time. Descriptive only; does not indicate current treatment or clinical eligibility.</p>
+</section>
+</div>
+<section id="silver-view" role="tabpanel" aria-labelledby="silver-tab" hidden>
+<div class="silver-heading"><h2>Did PoCT change the pattern?</h2><span class="association-tag">Observed association</span></div>
+<p id="silver-summary" class="silver-summary" aria-live="polite"></p>
+<div id="silver-context" class="silver-context"></div>
+<div id="silver-impact" class="silver-impact"></div>
+<details class="panel silver-method"><summary>Comparison groups &amp; method</summary><div id="silver-method"></div></details>
+<div class="two-column silver-checks">
+<article class="panel"><div class="check-heading"><h2>Quiet testing records</h2><span id="quiet-count" class="check-count"></span></div><p id="quiet-period" class="check-period"></p><div id="quiet-flags"></div><details><summary>All monitored communities</summary><div class="table-wrap"><table><thead><tr><th>Community</th><th>Last 14 days</th><th>Expected</th><th>Last test</th><th>Status</th></tr></thead><tbody id="quiet-table"></tbody></table></div></details></article>
+<article class="panel"><div class="check-heading"><h2>Data to review</h2><span id="quality-count" class="check-count"></span></div><p id="quality-period" class="check-period"></p><div id="quality-flags"></div><details><summary>Checks &amp; affected communities</summary><div id="quality-details"></div></details></article>
+</div>
+</section>
+<section id="clinic-view" role="tabpanel" aria-labelledby="clinic-tab" hidden><div id="clinic-content"></div></section>
+</div><div id="error" class="error" hidden></div>
+<footer>Hack for Hearts synthetic dataset, Interfuze</footer>
+</main><script src="map.js"></script><script src="silver.js"></script><script src="clinic.js"></script><script src="app.js"></script></body></html>

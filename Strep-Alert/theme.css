@@ -1,0 +1,53 @@
+/* Strep Alert theme shared by all views; loaded after styles.css and silver.css. */
+:root{--ink:#1f2937;--muted:#6b7280;--deep:#7f1d1d;--teal:#b91c1c;--line:#f1e7e7;--bg:#fffaf7;--amber:#ea580c}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline-color:#f59e0b}
+.topbar{height:auto;padding:14px 0 18px;border-bottom:3px solid #d0021b}
+.wordmark{gap:16px;text-transform:none;letter-spacing:0}
+.wordmark-logo{width:58px;height:58px;flex:none}
+.wordmark-name{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:2.5rem;font-weight:800;letter-spacing:-.02em;line-height:1;color:#1f1f1f}
+.wordmark em{color:#d0021b}
+.wordmark-tag{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:1.05rem;font-weight:400;color:#4b5563;margin-top:6px}
+.wordmark-tag b{color:#d0021b}
+@media(max-width:650px){.wordmark-name{font-size:1.9rem}.wordmark-logo{width:46px;height:46px}}
+
+.controls{background:linear-gradient(135deg,#7f1d1d 0%,#b91c1c 55%,#ea580c 100%);border-radius:18px;box-shadow:0 8px 24px rgba(127,29,29,.2)}
+.control{color:#fde8e8}
+.control select,.control input{border-color:#f3c4b8;color:#1f2937}
+.control-bottom p{color:#fde8e8}
+.control-bottom button{border-color:#fbd5c8}
+
+.view-tabs{background:#fdf0ea}
+.view-tabs button{color:#7c4a3a}
+.view-tabs button[aria-selected="true"]{color:#b91c1c;box-shadow:0 1px 4px rgba(127,29,29,.12)}
+
+.panel,.map-panel{border-color:var(--line);border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.chart text,.silver-comparison-chart text{fill:var(--muted)}
+.bar-key{background:#f8c4a4}
+.line-key{background:#b91c1c}
+.no-activity,.error,.empty{background:#fff4ec}
+.no-activity{border-left-color:#f59e0b}
+
+.map-canvas-wrap{background:#fdf0ea}
+.map-toolbar button{border-color:#efcfc4;box-shadow:0 2px 5px rgba(127,29,29,.06)}
+.map-state-label{fill:#c9a79b}
+.map-marker:hover .map-bubble,.map-marker:focus-visible .map-bubble{stroke:#1f2937}
+.map-legend{border-color:#efd9cf}
+.map-size-key i{border-color:#a8786b;background:#a8786b24}
+.map-attribution{color:#7c4a3a;background:#fdf0ead9}
+.map-detail{background:#fffcfa}
+
+.selected-dot{background:#1f2937}
+.empty-dot{background:#d6cdca}
+.size-encoding{border-color:#a8786b;background:#a8786b24}
+.positivity-scale:not(.bpg-scale){background:linear-gradient(90deg,#feecc8,#f8aa5a,#dc3c28,#7f1d1d)}
+.map-detail .mini-chart-controls{background:#fdf0ea}
+.mini-chart-controls button{color:#7c4a3a}
+.mini-chart-controls button[aria-pressed="true"]{color:#b91c1c;box-shadow:0 1px 3px rgba(127,29,29,.1)}
+.interval-control select{background:#fffcfa;border-color:#efcfc4}
+
+.association-tag{color:#7c4a3a;border-color:#efcfc4}
+.silver-summary{background:#fdf0ea;border-left-color:#b91c1c;border-radius:0 12px 12px 0}
+.enabled-key{background:#b91c1c}
+.silver-empty{background:#fdf6f2}
+.check-count{background:#fdf0ea;color:#7f1d1d}
+.silver-flag button,.table-community{color:#b91c1c}
